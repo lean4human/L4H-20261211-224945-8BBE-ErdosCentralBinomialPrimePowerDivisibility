@@ -24,6 +24,30 @@
           "value": "该猜想询问中心二项式系数的素因子分解中，最大的指数是否随下标趋于无穷而趋于无穷。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero is outside the question. A positive threshold can be obtained by enlarging any usable threshold, and the inequality excludes the threshold index itself.",
+        "correspondence": {
+          "conclusion": "For every index in the tail there exists a prime whose given power divides the central binomial coefficient.",
+          "correspondence": "The Lean target places the exponent first, the threshold second, every later index third and an existential prime last. It preserves the strict index condition and the direction of divisibility.",
+          "definitions": "The coefficient is formed by choosing the index from twice that index. The witness is a natural prime, and its natural power is the proposed divisor.",
+          "hypotheses": "The exponent is positive. A positive threshold may be chosen for each exponent, and every integer strictly greater than that threshold lies in the natural index domain.",
+          "reviewer": "site-review-CiJ4knuupYok2h2XmecNdWaz8M3jNhNIgNmRylN3S4c",
+          "scope": "The question is the general exponent conjecture by Paul Erdős. The same paragraph credits Erdős, Graham, Ruzsa and Straus with the earlier nonsquarefreeness conjecture and Sárközy with eventual nonsquarefreeness.",
+          "source_statement": "The last sentence of the third paragraph on printed page 359 proposes that for each positive exponent the central binomial coefficient is always divisible by that power of some prime once the index exceeds a threshold depending on the exponent."
+        },
+        "dependencies": "The target imports Mathlib and uses the standard operations and predicates for natural numbers, including primality and binomial coefficients.",
+        "domains": "The exponent, threshold and prime are natural numbers. Every integer strictly above a positive threshold is a natural number, so the Lean index domain covers exactly the relevant indices.",
+        "evidence": {
+          "audit_sha256": "238cbfde4efdf71e4ba289fa762c8cda8f276790335494cb7d1bf3134f5b0066",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8421e6c7e83ab93a189dad156dcd34e19d677949af41b48fcddbbfc7063816e"
+        },
+        "nonvacuity": "Positive exponents exist, and the successor of each threshold is a qualifying natural index. Every proposed threshold has an infinite tail.",
+        "preparer": "site-publication-1ddfe9f113dade0f81c0849dbae36e711eed612f",
+        "reviewer": "site-review-CiJ4knuupYok2h2XmecNdWaz8M3jNhNIgNmRylN3S4c",
+        "source_sha256": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab",
+        "target_digest": "908fc4ea598b86126aefa2f5689bdf80d4d20933c714011ab9a83d9c5bcef45f"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "1ddfe9f113dade0f81c0849dbae36e711eed612f",
         "sha256": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "908fc4ea598b86126aefa2f5689bdf80d4d20933c714011ab9a83d9c5bcef45f"
     }
   }

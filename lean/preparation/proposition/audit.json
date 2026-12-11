@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes exponent zero, and exponent one is within the stated range.",
+      "clause": "positive-exponent",
+      "conclusion": "Each eligible exponent receives its own eventual prime power divisibility assertion.",
+      "definitions": "The natural number k is the exponent applied to the prime in the divisibility assertion.",
+      "dependencies": "The exponent domain and guard use the natural numbers and their usual strict order.",
+      "hypotheses": "The positivity guard selects exactly the positive exponents from the natural numbers.",
+      "nonvacuity": "There is an admissible exponent, since one satisfies the positivity guard.",
+      "quantifiers": "The outer universal quantifier ranges over each positive integer exponent before a threshold is chosen.",
+      "scope_and_credit": "The arbitrary exponent belongs to the final sentence of the third paragraph by Paul Erdős.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any usable threshold can be increased to at least one. This restricts its tail while preserving every required instance.",
+      "clause": "threshold",
+      "conclusion": "For each admissible exponent the proposition asserts the existence of a positive threshold for all later indices.",
+      "definitions": "The threshold is a natural number with a positive lower bound given by one.",
+      "dependencies": "The threshold uses existential quantification, natural number order and conjunction.",
+      "hypotheses": "The conjunction makes positivity a requirement on the chosen witness alongside the assertion on its tail.",
+      "nonvacuity": "Every candidate threshold has strictly larger natural indices, including its successor.",
+      "quantifiers": "The existential threshold is selected after the positive exponent and before the universal quantifier over indices.",
+      "scope_and_credit": "The original notation makes the threshold a function of the fixed exponent. A positive threshold can always be required by enlarging it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself is excluded. Its successor is the first index at which the assertion is required.",
+      "clause": "strict-tail",
+      "conclusion": "At each index satisfying the strict inequality, the target requires a prime with the displayed divisibility.",
+      "definitions": "The index is the lower argument of the central binomial coefficient and half its upper argument.",
+      "dependencies": "Lean expresses the same strict comparison by placing the threshold to the left of the less than sign.",
+      "hypotheses": "The antecedent is a strict comparison with the threshold. Because the threshold is positive, every eligible integer is a natural number.",
+      "nonvacuity": "For every threshold, the successor and all larger natural numbers provide an infinite tail.",
+      "quantifiers": "Every sufficiently large index is quantified after its exponent and threshold have been fixed.",
+      "scope_and_credit": "The word always in the original sentence is expressed by a universal quantifier on the strict tail.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural primality excludes zero and one from the witnesses. Each eligible index is positive, so the central coefficient is positive.",
+      "clause": "prime-divisibility",
+      "conclusion": "The prime raised to the given exponent is the divisor and the central binomial coefficient is the dividend. The required exponent is a lower bound.",
+      "definitions": "Natural primality holds of the witness. The coefficient chooses the index from twice that index.",
+      "dependencies": "Mathlib supplies natural primality, natural exponentiation, natural divisibility and the natural binomial coefficient.",
+      "hypotheses": "The witness must satisfy both natural primality and divisibility for the positive exponent and the current tail index.",
+      "nonvacuity": "The binomial coefficient is well defined because its lower argument lies between zero and its upper argument.",
+      "quantifiers": "The existential prime lies inside the quantifier over tail indices, so it can vary with the exponent and index.",
+      "scope_and_credit": "This is the positive divisibility conjecture of Erdős. The cited result of Sárközy supplies the eventual exponent two instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold remains usable upon enlargement. All indices strictly above the new threshold were also above the original one.",
+      "clause": "witness-dependencies",
+      "conclusion": "The witness ordering permits a different prime for every qualifying coefficient, with one threshold serving the whole tail for each exponent.",
+      "definitions": "The threshold variable is a lower limit for indices and the prime variable is a witness to divisibility of the coefficient.",
+      "dependencies": "The dependencies follow from quantifier nesting in the target, using only natural number order and Mathlib arithmetic.",
+      "hypotheses": "The positivity and strict tail guards apply in the same order as in the main statement. The dependence sentence adds no new premise.",
+      "nonvacuity": "There are infinitely many indices after every chosen threshold, so the dependency claim still imposes a genuine tail condition.",
+      "quantifiers": "A threshold can depend on the outer exponent, and each witness prime can depend on the exponent and the subsequent index.",
+      "scope_and_credit": "The manuscript makes explicit the dependence implicit in the original threshold notation and in the phrase a prime.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8421e6c7e83ab93a189dad156dcd34e19d677949af41b48fcddbbfc7063816e",
+  "repository": "lean4human/L4H-20261211-224945-8BBE-ErdosCentralBinomialPrimePowerDivisibility",
+  "reviewer_operation": "site-review-CiJ4knuupYok2h2XmecNdWaz8M3jNhNIgNmRylN3S4c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete assertion is the final sentence of the third paragraph on printed page 359 of the 1985 journal paper. The clauses cover the arbitrary positive exponent, the dependent threshold, the strict universal tail, the existential prime, and the central binomial divisibility with the two witness dependencies. The preceding sentences give the historical squarefree case. The following paragraph poses a separate question about avoiding three primes.",
+  "source_digest": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab",
+  "target_id": "proposition"
+}
