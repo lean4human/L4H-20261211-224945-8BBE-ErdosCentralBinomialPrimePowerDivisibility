@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $k$,",
+      "id": "positive-exponent",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a positive integer threshold $n_0$",
+      "id": "threshold",
+      "lean_fragment": "∃ n₀ : ℕ, 0 < n₀ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every integer $n>n_0$",
+      "id": "strict-tail",
+      "lean_fragment": "∀ n : ℕ, n₀ < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a prime $p$ for which the following divisibility holds?\n\\[\np^k\\mid\\binom{2n}{n}.\n\\]",
+      "id": "prime-divisibility",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ p ^ k ∣ Nat.choose (2 * n) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold $n_0$ may depend on $k$. The prime $p$ may depend on both $k$ and $n$.",
+      "id": "witness-dependencies",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k →\n    ∃ n₀ : ℕ, 0 < n₀ ∧\n      ∀ n : ℕ, n₀ < n →\n        ∃ p : ℕ, Nat.Prime p ∧ p ^ k ∣ Nat.choose (2 * n) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ddfe9f113dade0f81c0849dbae36e711eed612f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies a threshold for every positive exponent and a prime for every index above that threshold. The prime may depend on both the exponent and the index.",
+      "credit": "Paul Erdős proposed the general conjecture in the cited 1985 paper. Erdős, Graham, Ruzsa and Straus had conjectured that the central binomial coefficients are never squarefree at indices greater than four. Erdős credits András Sárközy with proving eventual nonsquarefreeness, which gives the exponent two case.",
+      "motivation": "The conjecture asks whether the largest exponent in the prime factorization of a central binomial coefficient tends to infinity as its index grows.",
+      "statement": "For every positive integer $k$, does there exist a positive integer threshold $n_0$ such that for every integer $n>n_0$ there is a prime $p$ for which the following divisibility holds?\n\\[\np^k\\mid\\binom{2n}{n}.\n\\]",
+      "title": "Erdős’s prime-power divisibility conjecture for central binomial coefficients"
+    },
+    "zh": {
+      "contribution": "形式化命题为每个正整数指数选取一个阈值，并对每个严格超过该阈值的下标选取一个素数。所选素数可随指数和下标而变。",
+      "credit": "保罗·埃尔德什在所引一九八五年论文中提出任意正整数指数的猜想。埃尔德什、格雷厄姆、鲁扎和施特劳斯此前猜想下标大于四时中心二项式系数都含平方因子。埃尔德什将充分大下标时的非平方自由性归功于安德拉什·萨尔科齐，该结果给出指数为二的情形。",
+      "motivation": "这个猜想问，中心二项式系数的素因子分解中，最大的指数是否随下标增大而趋于无穷。",
+      "statement": "对每个正整数 $k$，是否都存在正整数阈值 $n_0$，使得每个整数 $n>n_0$ 都有一个素数 $p$ 满足下列整除关系？\n\\[\np^k\\mid\\binom{2n}{n}.\n\\]",
+      "title": "Erdős 关于中心二项式系数被素数幂整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224945-8BBE-ErdosCentralBinomialPrimePowerDivisibility",
+  "review_scope": {
+    "boundary_cases": "Exponent zero is outside the question. A positive threshold can be obtained by enlarging any usable threshold, and the inequality excludes the threshold index itself.",
+    "correspondence": {
+      "conclusion": "For every index in the tail there exists a prime whose given power divides the central binomial coefficient.",
+      "correspondence": "The Lean target places the exponent first, the threshold second, every later index third and an existential prime last. It preserves the strict index condition and the direction of divisibility.",
+      "definitions": "The coefficient is formed by choosing the index from twice that index. The witness is a natural prime, and its natural power is the proposed divisor.",
+      "hypotheses": "The exponent is positive. A positive threshold may be chosen for each exponent, and every integer strictly greater than that threshold lies in the natural index domain.",
+      "reviewer": "site-review-CiJ4knuupYok2h2XmecNdWaz8M3jNhNIgNmRylN3S4c",
+      "scope": "The question is the general exponent conjecture by Paul Erdős. The same paragraph credits Erdős, Graham, Ruzsa and Straus with the earlier nonsquarefreeness conjecture and Sárközy with eventual nonsquarefreeness.",
+      "source_statement": "The last sentence of the third paragraph on printed page 359 proposes that for each positive exponent the central binomial coefficient is always divisible by that power of some prime once the index exceeds a threshold depending on the exponent."
+    },
+    "dependencies": "The target imports Mathlib and uses the standard operations and predicates for natural numbers, including primality and binomial coefficients.",
+    "domains": "The exponent, threshold and prime are natural numbers. Every integer strictly above a positive threshold is a natural number, so the Lean index domain covers exactly the relevant indices.",
+    "nonvacuity": "Positive exponents exist, and the successor of each threshold is a qualifying natural index. Every proposed threshold has an infinite tail.",
+    "preparer": "site-publication-1ddfe9f113dade0f81c0849dbae36e711eed612f",
+    "reviewer": "site-review-CiJ4knuupYok2h2XmecNdWaz8M3jNhNIgNmRylN3S4c",
+    "source_sha256": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab",
+    "target_digest": "908fc4ea598b86126aefa2f5689bdf80d4d20933c714011ab9a83d9c5bcef45f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 359, third paragraph of the page, final sentence, immediately after the result attributed to Sárközy.",
+    "path": "README.md",
+    "prior_credit": "The original paper credits Erdős, Graham, Ruzsa and Straus with the earlier squarefreeness conjecture and Sárközy with proving eventual nonsquarefreeness, the exponent-two case.",
+    "revision": "1ddfe9f113dade0f81c0849dbae36e711eed612f",
+    "sha256": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab"
+  },
+  "source_digest": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab",
+  "sources": {
+    "README.md": {
+      "sha256": "ffc4013b36d67ba4f7a5f67c9aded764f2ec57d82d08fc8807c5550f0cedceab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ n₀ : ℕ, 0 < n₀ ∧\n      ∀ n : ℕ, n₀ < n →\n        ∃ p : ℕ, Nat.Prime p ∧ p ^ k ∣ Nat.choose (2 * n) n\n",
+    "state": "preparing",
+    "target_digest": "908fc4ea598b86126aefa2f5689bdf80d4d20933c714011ab9a83d9c5bcef45f"
+  },
+  "target_id": "proposition"
+}
